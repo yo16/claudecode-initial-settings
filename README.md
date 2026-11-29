@@ -33,7 +33,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 - modules/beads/v2.0/APPLY.md
 - modules/handoff/v3.0/APPLY.md
 - modules/session-clear/v2.0/APPLY.md
-- modules/github-issues/v1/APPLY.md
+- modules/github-issues/v2.0/APPLY.md
 - modules/infra-readme/v1/APPLY.md
 - modules/service-readme/v1/APPLY.md
 - modules/github-actions/v1/APPLY.md
@@ -60,7 +60,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 | [beads](modules/beads/) | beads（`bd`）でタスクを管理する | v2.0 |
 | [handoff](modules/handoff/) | 停止するたびに git と beads の状態を揃え、まっさらなコンテキストから再開できるようにする。進められるところでは止まらない | v3.0 |
 | [session-clear](modules/session-clear/) | 切りのいいところでコンテキストの使用量を測り、閾値を超えたときだけ、残作業がすべて beads に記録されていることを確かめてから `/clear` を勧める。コンテキストの量を抑えるため | v2.0 |
-| [github-issues](modules/github-issues/) | Claude Code の起動時に GitHub の Issue を beads に取り込み、作業のコミットで GitHub 側を閉じる | v1 |
+| [github-issues](modules/github-issues/) | Claude Code の起動時に GitHub の Issue を beads に取り込み、作業のコミットで GitHub 側を閉じる。Issue を閉じるキーワードと `#<番号>` の参照を、意図どおりに使い分ける | v2.0 |
 | [github-actions](modules/github-actions/) | GitHub Actions の無料枠（実行時間と保存容量）を節約して使う。枠はアカウント全体で共有しているため | v1 |
 | [repo-env](modules/repo-env/) | 環境変数を Windows のシステム環境変数などの OS の設定に置かず、リポジトリの中で管理する。プロジェクト間で値が混ざるのを防ぎ、端末を移りやすくするため | v1 |
 | [smallpiece-link](modules/smallpiece-link/) | Small Piece（smallpiece.jp）へのリンクに GA4 用の UTM パラメータを付ける | v1 |
