@@ -1,4 +1,4 @@
-# ui-less-text v1
+# ui-less-text v1.0
 
 > この文書は Claude Code が読んで実行する導入手順書です。
 > 現在のリポジトリに対して、以下の手順を上から順に実行してください。
@@ -44,5 +44,5 @@ Claude Code が画面（UI）を作るとき、ボタン、状態、種類を文
 `.claude/claudecode-initial-settings-history.txt` の末尾に次の 1 行を追記してください。ファイルがなければ、先頭行に `# claudecode-initial-settings の導入記録。Claude Code への指示ではない。` を書いて作成してください。
 
 ```
-ui-less-text@v1 <今日の日付 YYYY-MM-DD>
+ui-less-text@v1.0 <今日の日付 YYYY-MM-DD>
 ```

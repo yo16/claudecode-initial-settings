@@ -38,7 +38,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 - modules/service-readme/v1/APPLY.md
 - modules/github-actions/v2.0/APPLY.md
 - modules/repo-env/v1/APPLY.md
-- modules/ui-less-text/v1/APPLY.md
+- modules/ui-less-text/v1.0/APPLY.md
 - modules/smallpiece-link/v1/APPLY.md
 ```
 
@@ -65,7 +65,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 | [github-issues](modules/github-issues/) | Claude Code の起動時に GitHub の Issue を beads に取り込み、作業のコミットで GitHub 側を閉じる。Issue を閉じるキーワードと `#<番号>` の参照を、意図どおりに使い分ける | v2.0 |
 | [github-actions](modules/github-actions/) | GitHub Actions の無料枠（実行時間と保存容量）を節約して使う。枠はアカウント全体で共有しているため | v2.0 |
 | [repo-env](modules/repo-env/) | 環境変数を Windows のシステム環境変数などの OS の設定に置かず、リポジトリの中で管理する。プロジェクト間で値が混ざるのを防ぎ、端末を移りやすくするため | v1 |
-| [ui-less-text](modules/ui-less-text/) | 画面（UI）の文字を減らし、ボタン、状態、種類をアイコン、記号、色で伝える。AI が作る画面は文字が多くなりやすく、使う人が疲れるため | v1 |
+| [ui-less-text](modules/ui-less-text/) | 画面（UI）の文字を減らし、ボタン、状態、種類をアイコン、記号、色で伝える。AI が作る画面は文字が多くなりやすく、使う人が疲れるため | v1.0 |
 | [smallpiece-link](modules/smallpiece-link/) | Small Piece（smallpiece.jp）へのリンクに GA4 用の UTM パラメータを付ける | v1 |
 | [infra-readme](modules/infra-readme/) | 使用する外部サービスなど、インフラの情報を `README.md` に書いて最新に保つ | v1 |
 | [service-readme](modules/service-readme/) | サービス名、段階、URL、公開日、UptimeRobot monitor ID などサービスの基本情報を `README.md` に書いて最新に保つ | v1 |
@@ -81,4 +81,4 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 - 仕様: [docs/requirements.md](docs/requirements.md)
 - このリポジトリでの Claude Code の使い方: [CLAUDE.md](CLAUDE.md)
 - 新しい版を作るときは [templates/APPLY.template.md](templates/APPLY.template.md) をコピーして埋める。公開済みの版のディレクトリは書き換えず、新しい版を作る。
-- 版は `vN.M` の形（例: `v2.0`、`v2.1`）。要素の追加など少し大きな変更は N を上げ、指示の言い回しなど小さな変更は M を上げる。初版だけ `v1` の表記で、その次は `v2.0`。
+- 版は `vN.M` の形（例: `v1.0`、`v2.0`、`v2.1`）。新しいモジュールの初版は `v1.0`。要素の追加など少し大きな変更は N を上げ、指示の言い回しなど小さな変更は M を上げる。`v1` の表記で公開済みの初版はそのまま残し、その次は `v2.0`。
