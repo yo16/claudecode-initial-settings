@@ -27,7 +27,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 前提条件を満たさないモジュールは飛ばして次に進み、飛ばしたモジュールと理由を最後にまとめて報告して。
 適用が終わったら、clone した一時ディレクトリを削除して。
 
-- modules/japanese/v1/APPLY.md
+- modules/japanese/v2.0/APPLY.md
 - modules/one-question/v1/APPLY.md
 - modules/git-autonomous/v1/APPLY.md
 - modules/beads/v2.0/APPLY.md
@@ -54,7 +54,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 
 | モジュール | 内容 | 最新版 |
 |---|---|---|
-| [japanese](modules/japanese/) | ユーザーとのやり取りを日本語で行う | v1 |
+| [japanese](modules/japanese/) | ユーザーとのやり取りを日本語で行う。時刻は、指定されない限り日本時間（JST）で話す | v2.0 |
 | [one-question](modules/one-question/) | ユーザーへの質問を一度に 1 つだけにする。まとめて尋ねない | v1 |
 | [git-autonomous](modules/git-autonomous/) | git の add、commit、push を適切なタイミングで自律的に行う | v1 |
 | [beads](modules/beads/) | beads（`bd`）でタスクを管理する | v2.0 |
