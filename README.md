@@ -79,6 +79,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 ## 保守する人へ
 
 - 仕様: [docs/requirements.md](docs/requirements.md)
+- 特定のタスク向けのノウハウ集（配布しない参考情報）: [docs/knowhow/](docs/knowhow/)
 - このリポジトリでの Claude Code の使い方: [CLAUDE.md](CLAUDE.md)
 - 新しい版を作るときは [templates/APPLY.template.md](templates/APPLY.template.md) をコピーして埋める。公開済みの版のディレクトリは書き換えず、新しい版を作る。
 - 版は `vN.M` の形（例: `v1.0`、`v2.0`、`v2.1`）。新しいモジュールの初版は `v1.0`。要素の追加など少し大きな変更は N を上げ、指示の言い回しなど小さな変更は M を上げる。`v1` の表記で公開済みの初版はそのまま残し、その次は `v2.0`。
