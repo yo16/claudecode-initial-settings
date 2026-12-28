@@ -10,8 +10,8 @@ const os = require('os');
 const path = require('path');
 
 // モデルごとの上限（トークン）。出典: Anthropic の公式文書 Models overview（2026-12-29 確認）。
-// ここにないモデルは上限を推測せず、割合も段階も出さない。
-// モデルが増えたら、この表を直した版を出す。
+// ここにないモデルの上限は、調べて .claude/session-clear.json の model_context_windows に書く。
+// どちらにもないモデルは上限を推測せず、割合も段階も出さない。
 const MODELS_BY_WINDOW = {
   1000000: [
     'claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5',
@@ -108,7 +108,11 @@ function contextWindow(model, config) {
     return { tokens: config.context_window_tokens, source: 'config' };
   }
   const id = String(model).replace(/\[.*\]$/, '').replace(/-\d{8}$/, '');
+  const added = config.model_context_windows || {};
+  const valid = (n) => Number.isFinite(n) && n > 0;
+  if (valid(added[model])) return { tokens: added[model], source: 'config-model' };
   if (/\[1m\]$/i.test(model)) return { tokens: 1000000, source: 'model-suffix' };
+  if (valid(added[id])) return { tokens: added[id], source: 'config-model' };
   for (const [tokens, ids] of Object.entries(MODELS_BY_WINDOW)) {
     if (ids.includes(id)) return { tokens: Number(tokens), source: 'model-table' };
   }
