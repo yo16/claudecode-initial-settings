@@ -40,16 +40,18 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 - modules/repo-env/v1/APPLY.md
 - modules/ui-less-text/v1.0/APPLY.md
 - modules/smallpiece-link/v1/APPLY.md
+- modules/smallpiece-intro/v1.0/APPLY.md
 ```
 
 - 貼り付ける前に、リポジトリを git で管理して push 先のリモートを設定し、`bd` 1.3.2 以上をインストールしておく。`git-autonomous` と `beads` の前提条件である。`github-issues` を使うなら、リモートを GitHub に置き、GitHub CLI（`gh`）をインストールして認証しておく。Windows では Git Bash も要る。`session-clear` を使うなら、Node.js をインストールしておく。
-- 要らないモジュールは、その行を消してから貼り付ける。`service-readme` は、Web サービスなど利用者に公開するものを作るプロジェクトで使う。`ui-less-text` は、人が操作する画面を作るプロジェクトで使う。`smallpiece-link` は、Small Piece へのリンクを置くプロジェクトだけで使う。
+- 要らないモジュールは、その行を消してから貼り付ける。`service-readme` は、Web サービスなど利用者に公開するものを作るプロジェクトで使う。`ui-less-text` は、人が操作する画面を作るプロジェクトで使う。`smallpiece-link` は、Small Piece へのリンクを置くプロジェクトだけで使う。`smallpiece-intro` は、Small Piece の HP で紹介するサイトを作るプロジェクトだけで使う。HP のリポジトリは非公開なので、そこに Issue を作れるアカウントで `gh` を認証しておく。
 - 行の順番は変えない。`handoff` は、`git-autonomous` と `beads` が先に適用されていることを前提にしている。`session-clear` と `github-issues` は、`beads` が先に適用されていることを前提にしている。`service-readme` は、`infra-readme` が作る「インフラ」節を使うので、その後に置く。
 - `github-issues` は、適用時にそのリポジトリの GitHub Issue を beads に取り込む。閉じられた Issue も、閉じた状態で取り込まれる。
 - `github-actions` は、既にワークフローがあるリポジトリでは、消費を減らせる箇所を点検して報告する。ワークフローは書き換えない。
 - `repo-env` は、OS の環境変数に頼っている箇所がリポジトリにあれば、点検して報告する。ファイルも OS の設定も書き換えない。
 - `ui-less-text` は、そのリポジトリが使っているアイコンのセットを調べて報告する。既存の画面は書き換えない。
 - 適用の途中で、`service-readme` はサービスの段階や URL などを、`smallpiece-link` は `utm_source` に使うサービス名を尋ねる。答えると続きが進む。
+- `smallpiece-intro` は、既に公開しているサイトがあれば報告する。適用時には Issue を登録しない。
 - このプロンプトは版やモジュールを追加するたびに書き換えており、常に最新版を指している。
 
 ## モジュール一覧
@@ -67,6 +69,7 @@ https://github.com/yo16/claudecode-initial-settings.git を、このリポジト
 | [repo-env](modules/repo-env/) | 環境変数を Windows のシステム環境変数などの OS の設定に置かず、リポジトリの中で管理する。プロジェクト間で値が混ざるのを防ぎ、端末を移りやすくするため | v1 |
 | [ui-less-text](modules/ui-less-text/) | 画面（UI）の文字を減らし、ボタン、状態、種類をアイコン、記号、色で伝える。AI が作る画面は文字が多くなりやすく、使う人が疲れるため | v1.0 |
 | [smallpiece-link](modules/smallpiece-link/) | Small Piece（smallpiece.jp）へのリンクに GA4 用の UTM パラメータを付ける | v1 |
+| [smallpiece-intro](modules/smallpiece-intro/) | サイトを公開したら、Small Piece の HP のリポジトリの GitHub Issue に、HP でサイトを紹介してリンクを張るタスクを登録する | v1.0 |
 | [infra-readme](modules/infra-readme/) | 使用する外部サービスなど、インフラの情報を `README.md` に書いて最新に保つ | v1 |
 | [service-readme](modules/service-readme/) | サービス名、段階、URL、公開日、UptimeRobot monitor ID などサービスの基本情報を `README.md` に書いて最新に保つ | v1 |
 
