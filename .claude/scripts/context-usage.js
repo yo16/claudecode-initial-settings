@@ -9,15 +9,23 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-// 上限が 1M トークンのモデル。ここにないモデルは 200K とみなす（安全側）。
+// モデルごとの上限（トークン）。出典: Anthropic の公式文書 Models overview（2026-12-29 確認）。
+// ここにないモデルは上限を推測せず、割合も段階も出さない。
 // モデルが増えたら、この表を直した版を出す。
-const ONE_MILLION_MODELS = [
-  'claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5',
-  'claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6',
-  'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-sonnet-4-6',
-  'claude-haiku-5-5',
-];
-const DEFAULT_WINDOW = 200000;
+const MODELS_BY_WINDOW = {
+  1000000: [
+    'claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5',
+    'claude-mythos-5-2', 'claude-mythos-5-1', 'claude-mythos-5',
+    'claude-opus-5-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6',
+    'claude-sonnet-5-6', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-sonnet-4-6',
+    'claude-haiku-5-5',
+  ],
+  200000: [
+    'claude-opus-4-5', 'claude-opus-4-1', 'claude-opus-4',
+    'claude-sonnet-4-5', 'claude-sonnet-4',
+    'claude-haiku-4-5',
+  ],
+};
 const DEFAULT_THRESHOLDS_PERCENT = [50, 70, 80, 90];
 
 function fail(message) {
@@ -100,16 +108,19 @@ function contextWindow(model, config) {
     return { tokens: config.context_window_tokens, source: 'config' };
   }
   const id = String(model).replace(/\[.*\]$/, '').replace(/-\d{8}$/, '');
-  if (/\[1m\]$/i.test(model) || ONE_MILLION_MODELS.includes(id)) {
-    return { tokens: 1000000, source: 'model-table' };
+  if (/\[1m\]$/i.test(model)) return { tokens: 1000000, source: 'model-suffix' };
+  for (const [tokens, ids] of Object.entries(MODELS_BY_WINDOW)) {
+    if (ids.includes(id)) return { tokens: Number(tokens), source: 'model-table' };
   }
-  return { tokens: DEFAULT_WINDOW, source: 'default' };
+  return { tokens: null, source: 'unknown' };
 }
 
+// 上限が分からず、トークン数の閾値もないときは null を返す。
 function thresholds(windowTokens, config) {
   if (Array.isArray(config.thresholds_tokens) && config.thresholds_tokens.length) {
     return config.thresholds_tokens.map(Number).sort((a, b) => a - b);
   }
+  if (windowTokens === null) return null;
   const percents = Array.isArray(config.thresholds_percent) && config.thresholds_percent.length
     ? config.thresholds_percent
     : DEFAULT_THRESHOLDS_PERCENT;
@@ -121,17 +132,17 @@ const { file, how } = findTranscript();
 const { used, model } = lastUsage(file);
 const win = contextWindow(model, config);
 const ts = thresholds(win.tokens, config);
-const level = ts.filter((t) => used >= t).length;
+const level = ts ? ts.filter((t) => used >= t).length : null;
 
 process.stdout.write(JSON.stringify({
   used_tokens: used,
   context_window_tokens: win.tokens,
   context_window_source: win.source,
-  used_percent: Math.round(used / win.tokens * 1000) / 10,
+  used_percent: win.tokens ? Math.round(used / win.tokens * 1000) / 10 : null,
   model,
   thresholds_tokens: ts,
   level,
-  levels: ts.length,
-  next_threshold_tokens: level < ts.length ? ts[level] : null,
+  levels: ts ? ts.length : null,
+  next_threshold_tokens: ts && level < ts.length ? ts[level] : null,
   transcript_found_by: how,
 }) + '\n');
